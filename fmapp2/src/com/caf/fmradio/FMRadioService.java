@@ -339,11 +339,17 @@ public class FMRadioService extends Service
                              mSampleStart = 0;
                              stopRecordServiceStatusCheck();
                         }
+                     } else if (action.equals("ACCESSBILITY.FONT.SIZE.CHANGE")) {
+                         NotificationManager nm = (NotificationManager)
+                             getSystemService(Context.NOTIFICATION_SERVICE);
+                         nm.cancel(FMRADIOSERVICE_STATUS);
+                         startNotification();
                      }
                  }
              };
              IntentFilter iFilter = new IntentFilter();
              iFilter.addAction(ACTION_FM_RECORDING_STATUS);
+             iFilter.addAction("ACCESSBILITY.FONT.SIZE.CHANGE");
              registerReceiver(mFmRecordingStatus , iFilter);
          }
    }
