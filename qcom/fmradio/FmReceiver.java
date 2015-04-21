@@ -545,7 +545,7 @@ public class FmReceiver extends FmTransceiver
              *    when HS is abruptly plugged out when search
              *    is in progress.
             */
-            Thread.sleep(50);
+            Thread.sleep(100);
          } catch (InterruptedException e) {
             e.printStackTrace();
          }
